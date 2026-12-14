@@ -1,0 +1,7 @@
+# Local Claude Code settings (per machine)
+.claude/settings.local.json
+
+# Private project notes, not for the repo
+Delarvas-website-handoff/
+
+.DS_Store
