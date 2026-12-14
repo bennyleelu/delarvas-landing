@@ -1,0 +1,81 @@
+{
+  "categories": [
+    {
+      "id": "screw-compressors",
+      "name": "Screw compressors",
+      "description": "Used and remanufactured screw compressor packages from Frick, Vilter, Mycom, Howden, FES and Stal. Ammonia and R-22",
+      "image": "/images/screw-compressor-packages.jpg",
+      "alt": "Two repainted screw compressor packages on a flatbed trailer"
+    },
+    {
+      "id": "pressure-vessels",
+      "name": "Pressure vessels",
+      "description": "High pressure receivers, recirculators and coolers. Frick, Vilter, FES and RVS",
+      "image": "/images/high-pressure-receiver.jpg",
+      "alt": "Orange high pressure receiver in the equipment yard"
+    },
+    {
+      "id": "reciprocating-compressors",
+      "name": "Reciprocating compressors",
+      "description": "Reciprocating compressor packages from Vilter, Mycom and Grasso",
+      "image": "/images/vilter-reciprocating-compressor.jpg",
+      "alt": "Vilter reciprocating compressor package with motor on a pallet"
+    },
+    {
+      "id": "refrigerant-pumps",
+      "name": "Refrigerant pumps",
+      "description": "Canned motor refrigerant pumps from Teikoku, Cornell and Hansen",
+      "image": "/images/teikoku-refrigerant-pump.jpg",
+      "alt": "Teikoku canned motor refrigerant pump on a pallet"
+    },
+    {
+      "id": "motors",
+      "name": "Motors",
+      "description": "460V and medium voltage 4160V motors, refrigeration duty motors, fan motors",
+      "image": "/images/motor.jpg",
+      "alt": "Large gray electric motor on a pallet"
+    },
+    {
+      "id": "spare-parts",
+      "name": "Spare parts",
+      "description": "Danfoss valves, soft starters, controls and other industrial refrigeration spare parts, including new-in-box. Tell us what you need",
+      "image": "/images/danfoss-valve-spare-parts.jpg",
+      "alt": "New Danfoss refrigeration valve in its original box"
+    },
+    {
+      "id": "evaporators",
+      "name": "Evaporators",
+      "description": "Several hundred industrial ammonia evaporators in inventory",
+      "image": "/images/industrial-evaporator.jpg",
+      "alt": "Large galvanized industrial evaporator being loaded onto a flatbed trailer"
+    },
+    {
+      "id": "spiral-freezers",
+      "name": "Spiral freezers",
+      "description": "Used spiral freezers for food processing plants. Ask for current units and specs",
+      "image": "/images/spiral-freezer.jpg",
+      "alt": "Stainless steel spiral freezer installed in a food plant"
+    },
+    {
+      "id": "condensers",
+      "name": "Condensers",
+      "description": "Evaporative condensers from BAC, Evapco and Imeco. Cooling towers, fluid coolers, air-cooled, shell & tube and sea water condensers",
+      "image": "/images/evapco-evaporative-condenser.jpg",
+      "alt": "Evapco evaporative condensers on a rooftop"
+    },
+    {
+      "id": "chillers",
+      "name": "Chillers",
+      "description": "Industrial chillers from Thermal Care, Vilter, York, Carrier and Trane",
+      "image": "/images/thermal-care-chiller.jpg",
+      "alt": "Thermal Care industrial chiller outdoors"
+    },
+    {
+      "id": "heat-exchangers",
+      "name": "Plate & frame heat exchangers",
+      "description": "Alfa Laval plate and frame heat exchangers. Ask for current units and specs",
+      "image": "/images/alfa-laval-plate-frame-heat-exchanger.jpg",
+      "alt": "Alfa Laval plate and frame heat exchanger"
+    }
+  ]
+}

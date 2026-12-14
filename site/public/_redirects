@@ -1,0 +1,35 @@
+# 301 redirects from the old usedrefrigeration.com (2010) pages.
+# Works on Netlify and Cloudflare Pages. First matching rule wins.
+
+# Old home page copies
+/index.php                    /            301
+/index_backup.php             /            301
+/index-weebly-old.html        /            301
+
+# Main pages
+/inventory.html               /#equipment  301
+/about.html                   /#about      301
+/services.html                /            301
+/contact_us.html              /#contact    301
+/miscellaneous.html           /#equipment  301
+
+# Old contact form script
+/php_scripts/*                /#contact    301
+
+# Old category pages
+/inventory/condensers.html    /#equipment  301
+/inventory/condensers/*       /#equipment  301
+/inventory/screw_compressors/*          /#equipment  301
+/inventory/reciprocating_compressors/*  /#equipment  301
+/inventory/plate_freezers/*   /#equipment  301
+/inventory/pressure_vessels.php         /#equipment  301
+/inventory/pressure_vessels/* /#equipment  301
+/inventory/evaporators/*      /#equipment  301
+/inventory/iqf.php            /#equipment  301
+/inventory/iqf/*              /#equipment  301
+/inventory/ice_makers/*       /#equipment  301
+/inventory/chillers/*         /#equipment  301
+/inventory/refrigerant_pumps/*          /#equipment  301
+/inventory/cryogenics/*       /#equipment  301
+/inventory/miscellaneous/*    /#equipment  301
+/inventory/excel/*            /#equipment  301

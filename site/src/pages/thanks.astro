@@ -1,0 +1,21 @@
+---
+import Base from '../layouts/Base.astro';
+import { site, telHref } from '../lib/site';
+---
+
+<Base title="Request received | Delarvas Inc." description="Thank you for contacting Delarvas Inc." noindex>
+  <section class="page-hero">
+    <div class="wrap">
+      <h1>Thank you. We got your request.</h1>
+      <p>
+        We respond to every request within one business day. If it's urgent, call us at
+        <a href={telHref(site.phone)} style="color: #7CC4F2">{site.phone}</a>.
+      </p>
+    </div>
+  </section>
+  <section class="section" style="padding-top: 48px">
+    <div class="wrap">
+      <a href="/" class="btn btn-primary">Back to the home page</a>
+    </div>
+  </section>
+</Base>

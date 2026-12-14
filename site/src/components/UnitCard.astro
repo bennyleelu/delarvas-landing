@@ -1,0 +1,28 @@
+---
+import type { Unit } from '../lib/site';
+import { categoryName } from '../lib/site';
+
+interface Props {
+  unit: Unit;
+}
+
+const { unit } = Astro.props;
+const d = unit.data;
+const photo = d.photos[0];
+const meta = [d.condition, d.refrigerant, d.horsepower, d.capacity, d.location].filter(Boolean).join(' · ');
+const badgeClass = d.status === 'Pending' ? 'badge badge-pending' : d.status === 'Sold' ? 'badge badge-sold' : 'badge';
+const searchText = [d.title, d.manufacturer, d.model, d.refrigerant, d.horsepower, d.capacity, d.reference, categoryName(d.category)]
+  .filter(Boolean)
+  .join(' ')
+  .toLowerCase();
+---
+
+<a href={`/inventory/${unit.id}/`} class="card" data-category={d.category ?? ''} data-search={searchText}>
+  {photo ? <img src={photo.image} alt={photo.alt || d.title} loading="lazy" /> : <img src="/images/placeholder.svg" alt="" loading="lazy" />}
+  <span class="card-body">
+    <span class={badgeClass}>{d.status}</span>
+    <span class="card-title">{d.title}</span>
+    {meta && <span class="card-meta">{meta}</span>}
+    <span class="card-cta">View details →</span>
+  </span>
+</a>

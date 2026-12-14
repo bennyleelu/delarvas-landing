@@ -1,0 +1,159 @@
+---
+import Base from '../layouts/Base.astro';
+import ContactSection from '../components/ContactSection.astro';
+import UnitCard from '../components/UnitCard.astro';
+import { site, categories, telHref, getListedUnits } from '../lib/site';
+
+const units = await getListedUnits();
+const featured = units.filter((u) => u.data.featured).slice(0, 6);
+const countByCategory = new Map<string, number>();
+for (const u of units) {
+  if (u.data.category) countByCategory.set(u.data.category, (countByCategory.get(u.data.category) ?? 0) + 1);
+}
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'LocalBusiness',
+  name: 'Delarvas Inc.',
+  description:
+    'Used, remanufactured and surplus new industrial ammonia refrigeration equipment: screw compressor packages, evaporative condensers, evaporators, spiral freezers, chillers and more.',
+  url: 'https://usedrefrigeration.com/',
+  telephone: '+1-' + site.phone.replace(/\D/g, '').replace(/^(\d{3})(\d{3})(\d{4})$/, '$1-$2-$3'),
+  email: site.email,
+  image: 'https://usedrefrigeration.com/images/screw-compressor-packages.jpg',
+  address: {
+    '@type': 'PostalAddress',
+    addressLocality: 'Longwood',
+    addressRegion: 'FL',
+    addressCountry: 'US',
+  },
+  areaServed: [{ '@type': 'Country', name: 'United States' }, 'Worldwide'],
+};
+---
+
+<Base
+  title="Used Industrial Ammonia Refrigeration Equipment | Delarvas Inc."
+  description="Used and remanufactured industrial ammonia refrigeration equipment: Frick, Vilter, Mycom and Howden screw compressor packages, BAC and Evapco evaporative condensers, evaporators, spiral freezers, chillers and more. Shipping across the U.S. and internationally."
+  jsonLd={jsonLd}
+>
+  <section id="top" class="hero">
+    <div class="wrap">
+      <div class="hero-copy">
+        <p class="eyebrow">Used · Remanufactured · Surplus new</p>
+        <h1>Industrial refrigeration equipment, in stock across the U.S.</h1>
+        <p class="hero-text">
+          Used ammonia (NH3) and freon screw compressor packages, evaporative condensers, evaporators, spiral freezers,
+          chillers and more, for end users and refrigeration contractors, domestic and international.
+        </p>
+        <div class="hero-actions">
+          <a href="#contact" class="btn btn-primary">Request availability</a>
+          <a href={telHref(site.phone)} class="btn btn-ghost-dark">Call {site.phone}</a>
+        </div>
+      </div>
+      <figure class="hero-photo">
+        <img
+          src="/images/screw-compressor-packages.jpg"
+          alt="Two repainted screw compressor packages loaded on a flatbed trailer for delivery"
+          fetchpriority="high"
+        />
+      </figure>
+    </div>
+  </section>
+
+  <section class="stats-section" aria-label="Inventory at a glance">
+    <div class="stats">
+      {
+        site.stats.map((s) => (
+          <div class="stat">
+            <span class="stat-value">{s.value}</span>
+            <span class="stat-label">{s.label}</span>
+          </div>
+        ))
+      }
+    </div>
+  </section>
+
+  {
+    featured.length > 0 && (
+      <section class="section" style="padding-bottom: 0">
+        <div class="wrap">
+          <div class="section-head">
+            <div>
+              <h2 class="h2">Featured units</h2>
+            </div>
+            <a href="/inventory/" class="arrow-link">See all inventory →</a>
+          </div>
+          <div class="card-grid">
+            {featured.map((unit) => (
+              <UnitCard unit={unit} />
+            ))}
+          </div>
+        </div>
+      </section>
+    )
+  }
+
+  <section id="equipment" class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <h2 class="h2">Equipment we carry</h2>
+          <p class="lead">
+            Inventory changes every week. Tell us the make, model, tonnage or refrigerant you need and we will send current
+            availability with specs.
+          </p>
+        </div>
+        <a href="#contact" class="arrow-link">Ask about a unit →</a>
+      </div>
+      <div class="card-grid">
+        {
+          categories.map((c) => {
+            const count = countByCategory.get(c.id) ?? 0;
+            return (
+              <a href={count ? `/inventory/?category=${c.id}` : '#contact'} class="card">
+                {c.image && <img src={c.image} alt={c.alt} loading="lazy" />}
+                <span class="card-body">
+                  <span class="card-title">{c.name}</span>
+                  <span class="card-text">{c.description}</span>
+                  <span class="card-cta">
+                    {count ? `View ${count} listed unit${count === 1 ? '' : 's'} →` : 'Check availability →'}
+                  </span>
+                </span>
+              </a>
+            );
+          })
+        }
+      </div>
+    </div>
+  </section>
+
+  <section id="buy" class="section" style="padding-top: 0">
+    <div class="wrap duo">
+      <div class="panel panel-dark">
+        <p class="eyebrow">We buy</p>
+        <h2>Closing or upgrading a plant?</h2>
+        <p>We buy refrigeration equipment, food processing plants and processing lines that are no longer in production.</p>
+        <a href="#contact" class="btn btn-primary">Tell us what you have</a>
+      </div>
+      <div class="panel panel-light">
+        <p class="eyebrow">Also available</p>
+        <h2>Insulated panels</h2>
+        <p>Foamed-in-place urethane insulated panels for cold storage and cooler rooms, and for general construction.</p>
+        <a href="#contact" class="btn btn-outline">Request a quote</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="about" class="section" style="padding-top: 24px">
+    <div class="about">
+      <h2 class="h2">About Delarvas</h2>
+      <p>
+        Delarvas supplies used, remanufactured and surplus new/unused industrial refrigeration to end users and to other
+        refrigeration contractors, both domestic and international. Our primary focus is surplus unused, rebuilt or used
+        industrial refrigeration and food processing equipment.
+      </p>
+    </div>
+  </section>
+
+  <ContactSection />
+</Base>
