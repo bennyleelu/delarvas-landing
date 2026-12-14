@@ -1,11 +1,23 @@
 {
   "phone": "(954) 232-1383",
   "email": "Support@usedrefrigeration.com",
-  "basedIn": "Longwood, Florida · Equipment stored at sites across the U.S.",
+  "basedIn": "Equipment stored at sites across the U.S.",
   "stats": [
-    { "value": "±150", "label": "screw compressor packages" },
-    { "value": "60", "label": "evaporative condensers" },
-    { "value": "100s", "label": "of evaporators" },
-    { "value": "U.S. + intl.", "label": "shipping to end users & contractors" }
+    {
+      "value": "±150",
+      "label": "screw compressor packages"
+    },
+    {
+      "value": "60",
+      "label": "evaporative condensers"
+    },
+    {
+      "value": "100s",
+      "label": "of evaporators"
+    },
+    {
+      "value": "U.S. + intl.",
+      "label": "shipping to end users & contractors"
+    }
   ]
 }
