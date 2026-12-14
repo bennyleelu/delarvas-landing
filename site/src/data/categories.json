@@ -1,13 +1,6 @@
 {
   "categories": [
     {
-      "id": "screw-compressors",
-      "name": "Screw compressors",
-      "description": "Used and remanufactured screw compressor packages from Frick, Vilter, Mycom, Howden, FES and Stal. Ammonia and R-22",
-      "image": "/images/screw-compressor-packages.jpg",
-      "alt": "Two repainted screw compressor packages on a flatbed trailer"
-    },
-    {
       "id": "pressure-vessels",
       "name": "Pressure vessels",
       "description": "High pressure receivers, recirculators and coolers. Frick, Vilter, FES and RVS",
