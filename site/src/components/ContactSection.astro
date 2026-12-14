@@ -1,0 +1,72 @@
+---
+import { site, telHref } from '../lib/site';
+
+// Netlify Forms handles submissions by default (no extra account; emails go to whoever
+// is set under Site > Forms > Notifications). To use Formspree or Web3Forms instead,
+// put their endpoint URL here and the Netlify attributes are dropped.
+const EXTERNAL_FORM_ACTION = '';
+const useNetlify = EXTERNAL_FORM_ACTION === '';
+---
+
+<section id="contact" class="contact">
+  <div class="wrap">
+    <div class="contact-info">
+      <h2 class="h2">Contact us</h2>
+      <p class="lead">Be as specific as you can about what you need. We respond to every request within one business day.</p>
+      <div class="contact-details">
+        <div>
+          <div class="detail-label">Phone</div>
+          <a href={telHref(site.phone)}>{site.phone}</a>
+        </div>
+        <div>
+          <div class="detail-label">Email</div>
+          <a href={`mailto:${site.email}`}>{site.email}</a>
+        </div>
+        {
+          site.basedIn && (
+            <div>
+              <div class="detail-label">Based in</div>
+              <span>{site.basedIn}</span>
+            </div>
+          )
+        }
+      </div>
+    </div>
+
+    <form
+      class="form"
+      name="contact"
+      method="POST"
+      action={useNetlify ? '/thanks/' : EXTERNAL_FORM_ACTION}
+      data-netlify={useNetlify ? 'true' : undefined}
+      netlify-honeypot={useNetlify ? 'bot-field' : undefined}
+    >
+      {useNetlify && <input type="hidden" name="form-name" value="contact" />}
+      <p class="hidden">
+        <label>Leave this empty <input name="bot-field" tabindex="-1" autocomplete="off" /></label>
+      </p>
+      <label>First name<input type="text" name="first_name" autocomplete="given-name" required /></label>
+      <label>Last name<input type="text" name="last_name" autocomplete="family-name" /></label>
+      <label>Email<input type="email" name="email" autocomplete="email" required /></label>
+      <label>Phone<input type="tel" name="telephone" autocomplete="tel" /></label>
+      <label class="full"
+        >What are you looking for?<textarea
+          name="comments"
+          id="comments"
+          rows="5"
+          placeholder="e.g. Frick screw package, 200 HP, ammonia, Midwest"
+          required></textarea>
+      </label>
+      <button type="submit" class="btn btn-primary">Send request</button>
+    </form>
+  </div>
+</section>
+
+<script>
+  // "Request this unit" links arrive as /?unit=<title>#contact: pre-fill the message.
+  const unit = new URLSearchParams(location.search).get('unit');
+  const box = document.getElementById('comments') as HTMLTextAreaElement | null;
+  if (unit && box && !box.value) {
+    box.value = `I'm interested in: ${unit.slice(0, 200)}\n\n`;
+  }
+</script>

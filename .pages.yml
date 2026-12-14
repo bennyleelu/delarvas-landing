@@ -1,0 +1,105 @@
+# Pages CMS configuration (https://pagescms.org). The website lives in site/.
+media:
+  input: site/public/images
+  output: /images
+
+content:
+  - name: inventory
+    label: Inventory
+    type: collection
+    path: site/src/content/inventory
+    filename: "{primary}.md"
+    view:
+      primary: title
+      fields: [title, category, status, draft]
+      sort: [title]
+    fields:
+      - name: title
+        label: Title
+        type: string
+        required: true
+        description: "What a buyer would search for, e.g. Frick RWB II 222 screw compressor package, 400 HP, ammonia"
+      - name: category
+        label: Category
+        type: select
+        options:
+          values:
+            - { value: screw-compressors, label: Screw compressors }
+            - { value: pressure-vessels, label: Pressure vessels }
+            - { value: reciprocating-compressors, label: Reciprocating compressors }
+            - { value: refrigerant-pumps, label: Refrigerant pumps }
+            - { value: motors, label: Motors }
+            - { value: spare-parts, label: Spare parts }
+            - { value: evaporators, label: Evaporators }
+            - { value: spiral-freezers, label: Spiral freezers }
+            - { value: condensers, label: Condensers }
+            - { value: chillers, label: Chillers }
+            - { value: heat-exchangers, label: "Plate & frame heat exchangers" }
+      - name: status
+        label: Status
+        type: select
+        default: Available
+        options:
+          values: [Available, Pending, Sold]
+      - name: condition
+        label: Condition
+        type: select
+        options:
+          values: [Used, Remanufactured, Surplus new, New in box]
+      - { name: manufacturer, label: Manufacturer, type: string }
+      - { name: model, label: Model, type: string }
+      - { name: refrigerant, label: Refrigerant, type: string, description: "e.g. Ammonia (R-717), R-22, R-507" }
+      - { name: horsepower, label: Horsepower / voltage, type: string, description: "e.g. 400 HP, 4160V" }
+      - { name: capacity, label: Capacity, type: string, description: "e.g. 250 TR, 3,000 CFM" }
+      - { name: year, label: Year, type: string }
+      - { name: location, label: Location, type: string, description: "Region or state only, e.g. Midwest, Texas" }
+      - { name: price, label: Price, type: string, description: "Leave empty to show 'Call for price'" }
+      - { name: reference, label: "Stock / reference #", type: string }
+      - name: photos
+        label: Photos
+        type: object
+        list: true
+        description: "The first photo is the main one. Add a short description of each photo for Google and screen readers."
+        fields:
+          - { name: image, label: Photo, type: image }
+          - { name: alt, label: Photo description, type: string }
+      - name: body
+        label: Description
+        type: rich-text
+      - { name: featured, label: Feature on home page, type: boolean, default: false }
+      - { name: draft, label: "Draft (hide from website)", type: boolean, default: false }
+      - { name: date, label: Date added, type: date }
+
+  - name: categories
+    label: Equipment categories
+    type: file
+    path: site/src/data/categories.json
+    format: json
+    fields:
+      - name: categories
+        label: Categories (shown in this order on the home page)
+        type: object
+        list: true
+        fields:
+          - { name: id, label: "ID (do not change; used by inventory)", type: string, required: true }
+          - { name: name, label: Name, type: string, required: true }
+          - { name: description, label: Description, type: text }
+          - { name: image, label: Photo, type: image }
+          - { name: alt, label: Photo description, type: string }
+
+  - name: site
+    label: Contact & stats
+    type: file
+    path: site/src/data/site.json
+    format: json
+    fields:
+      - { name: phone, label: Phone, type: string, required: true }
+      - { name: email, label: Email, type: string, required: true }
+      - { name: basedIn, label: Based in, type: string }
+      - name: stats
+        label: Stats strip
+        type: object
+        list: true
+        fields:
+          - { name: value, label: Number, type: string }
+          - { name: label, label: Label, type: string }

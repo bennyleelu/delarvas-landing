@@ -1,0 +1,73 @@
+---
+import '../styles/global.css';
+import { site, telHref, getListedUnits } from '../lib/site';
+
+interface Props {
+  title: string;
+  description: string;
+  image?: string;
+  noindex?: boolean;
+  jsonLd?: Record<string, unknown>;
+}
+
+const { title, description, image = '/images/screw-compressor-packages.jpg', noindex = false, jsonLd } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const ogImage = new URL(image, Astro.site);
+const hasInventory = (await getListedUnits()).length > 0;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex" />}
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Delarvas Inc." />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta name="theme-color" content="#0E2233" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="wrap">
+        <a href="/" class="brand" aria-label="Delarvas home">
+          <span class="brand-name">DELARVAS</span>
+          <span class="brand-tag">Industrial Refrigeration Equipment</span>
+        </a>
+        <nav class="site-nav" aria-label="Main">
+          {hasInventory && <a href="/inventory/">Inventory</a>}
+          <a href="/#equipment">Equipment</a>
+          <a href="/#about">About</a>
+          <a href="/#contact">Contact</a>
+          <a href={telHref(site.phone)} class="btn btn-primary">{site.phone}</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <slot />
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap">
+        <span>© Delarvas Inc.</span>
+        <span>Used, remanufactured and surplus industrial refrigeration</span>
+      </div>
+    </footer>
+  </body>
+</html>

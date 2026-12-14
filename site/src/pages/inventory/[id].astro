@@ -1,0 +1,127 @@
+---
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import { categoryName, getUnits, site, telHref, type Unit } from '../../lib/site';
+
+export async function getStaticPaths() {
+  const units = await getUnits();
+  return units.map((unit) => ({ params: { id: unit.id }, props: { unit } }));
+}
+
+const { unit } = Astro.props as { unit: Unit };
+const d = unit.data;
+const { Content } = await render(unit);
+const cat = categoryName(d.category);
+const sold = d.status === 'Sold';
+
+const specs: [string, string | undefined][] = [
+  ['Category', cat],
+  ['Condition', d.condition],
+  ['Manufacturer', d.manufacturer],
+  ['Model', d.model],
+  ['Refrigerant', d.refrigerant],
+  ['Horsepower / voltage', d.horsepower],
+  ['Capacity', d.capacity],
+  ['Year', d.year],
+  ['Location', d.location],
+  ['Reference #', d.reference],
+];
+const shownSpecs = specs.filter(([, v]) => v);
+
+const requestLabel = d.reference ? `${d.title} (ref. ${d.reference})` : d.title;
+const requestHref = `/?unit=${encodeURIComponent(requestLabel)}#contact`;
+
+const description = [
+  `${d.condition ? d.condition + ' ' : ''}${d.title}`,
+  [d.refrigerant, d.horsepower, d.capacity, d.location].filter(Boolean).join(', '),
+  'Available from Delarvas Inc. Call or request availability.',
+]
+  .filter(Boolean)
+  .join('. ');
+---
+
+<Base title={`${d.title} | Delarvas Inc.`} description={description} image={d.photos[0]?.image}>
+  <section class="page-hero">
+    <div class="wrap">
+      <div class="breadcrumb">
+        <a href="/">Home</a> / <a href="/inventory/">Inventory</a>
+        {cat && <> / <a href={`/inventory/?category=${d.category}`}>{cat}</a></>}
+      </div>
+      <h1>{d.title}</h1>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top: 48px">
+    <div class="wrap unit">
+      <div>
+        {
+          d.photos.length > 0 ? (
+            <>
+              <img id="main-photo" class="gallery-main" src={d.photos[0].image} alt={d.photos[0].alt || d.title} />
+              {d.photos.length > 1 && (
+                <div class="thumbs">
+                  {d.photos.map((p, i) => (
+                    <button
+                      type="button"
+                      data-src={p.image}
+                      data-alt={p.alt || d.title}
+                      aria-current={i === 0 ? 'true' : 'false'}
+                      aria-label={`Show photo ${i + 1}`}
+                    >
+                      <img src={p.image} alt="" loading="lazy" />
+                    </button>
+                  ))}
+                </div>
+              )}
+            </>
+          ) : (
+            <div class="no-photo">Photos available on request</div>
+          )
+        }
+      </div>
+
+      <div class="unit-side">
+        <span class={sold ? 'badge badge-sold' : d.status === 'Pending' ? 'badge badge-pending' : 'badge'}>{d.status}</span>
+        {
+          sold ? (
+            <p class="notice">This unit has sold. We often have similar equipment. Tell us what you need.</p>
+          ) : (
+            <div class="price">{d.price || 'Call for price'}</div>
+          )
+        }
+        {
+          shownSpecs.length > 0 && (
+            <dl class="specs">
+              {shownSpecs.map(([k, v]) => (
+                <div>
+                  <dt>{k}</dt>
+                  <dd>{v}</dd>
+                </div>
+              ))}
+            </dl>
+          )
+        }
+        <div class="hero-actions" style="padding-top: 0">
+          <a href={requestHref} class="btn btn-primary">{sold ? 'Ask about similar units' : 'Request this unit'}</a>
+          <a href={telHref(site.phone)} class="btn btn-outline">Call {site.phone}</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="wrap prose" style="margin-top: 48px">
+      <Content />
+    </div>
+  </section>
+</Base>
+
+<script>
+  const main = document.getElementById('main-photo') as HTMLImageElement | null;
+  document.querySelectorAll<HTMLButtonElement>('.thumbs button').forEach((btn, _, all) => {
+    btn.addEventListener('click', () => {
+      if (!main) return;
+      main.src = btn.dataset.src ?? main.src;
+      main.alt = btn.dataset.alt ?? main.alt;
+      all.forEach((b) => b.setAttribute('aria-current', String(b === btn)));
+    });
+  });
+</script>

@@ -1,0 +1,100 @@
+---
+import Base from '../../layouts/Base.astro';
+import UnitCard from '../../components/UnitCard.astro';
+import { categories, getListedUnits } from '../../lib/site';
+
+const units = await getListedUnits();
+const usedCategories = categories.filter((c) => units.some((u) => u.data.category === c.id));
+---
+
+<Base
+  title="Used Industrial Refrigeration Inventory | Delarvas Inc."
+  description="Current inventory of used and remanufactured industrial refrigeration equipment: screw compressor packages, condensers, evaporators, pressure vessels, chillers and more."
+  noindex={units.length === 0}
+>
+  <section class="page-hero">
+    <div class="wrap">
+      <div class="breadcrumb"><a href="/">Home</a> / Inventory</div>
+      <h1>Current inventory</h1>
+      <p>
+        A selection of units we have now. Inventory changes every week, so if you don't see what you need, tell us and we will
+        check.
+      </p>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top: 48px">
+    <div class="wrap">
+      {
+        units.length === 0 ? (
+          <p class="empty">
+            No units are listed right now. <a href="/#contact">Tell us what you need</a> and we will send current availability.
+          </p>
+        ) : (
+          <>
+            <div class="filters" role="search">
+              <label class="hidden" for="q">Search inventory</label>
+              <input id="q" type="search" placeholder="Search make, model, HP, refrigerant…" />
+              <label class="hidden" for="cat">Category</label>
+              <select id="cat">
+                <option value="">All categories</option>
+                {usedCategories.map((c) => (
+                  <option value={c.id}>{c.name}</option>
+                ))}
+              </select>
+            </div>
+            <p class="result-count" id="count" aria-live="polite">
+              {units.length} unit{units.length === 1 ? '' : 's'}
+            </p>
+            <div class="card-grid" id="units">
+              {units.map((unit) => (
+                <UnitCard unit={unit} />
+              ))}
+            </div>
+            <p class="empty" id="none" hidden>
+              Nothing matches that search. <a href="/#contact">Ask us</a>: most stock is never listed online.
+            </p>
+          </>
+        )
+      }
+    </div>
+  </section>
+</Base>
+
+<script>
+  const q = document.getElementById('q') as HTMLInputElement | null;
+  const cat = document.getElementById('cat') as HTMLSelectElement | null;
+  const cards = [...document.querySelectorAll<HTMLElement>('#units .card')];
+  const count = document.getElementById('count');
+  const none = document.getElementById('none');
+
+  if (q && cat) {
+    const params = new URLSearchParams(location.search);
+    const fromUrl = params.get('category');
+    if (fromUrl && [...cat.options].some((o) => o.value === fromUrl)) cat.value = fromUrl;
+    q.value = params.get('q') ?? '';
+
+    const apply = () => {
+      const words = q.value.toLowerCase().split(/\s+/).filter(Boolean);
+      let shown = 0;
+      for (const card of cards) {
+        const ok =
+          (!cat.value || card.dataset.category === cat.value) &&
+          words.every((w) => (card.dataset.search ?? '').includes(w));
+        card.hidden = !ok;
+        if (ok) shown++;
+      }
+      if (count) count.textContent = `${shown} unit${shown === 1 ? '' : 's'}`;
+      if (none) none.hidden = shown > 0;
+
+      const url = new URL(location.href);
+      cat.value ? url.searchParams.set('category', cat.value) : url.searchParams.delete('category');
+      q.value ? url.searchParams.set('q', q.value) : url.searchParams.delete('q');
+      history.replaceState(null, '', url);
+    };
+
+    q.addEventListener('input', apply);
+    cat.addEventListener('change', apply);
+    apply();
+  }
+</script>
