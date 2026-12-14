@@ -34,7 +34,7 @@ content:
             - { value: spiral-freezers, label: Spiral freezers }
             - { value: condensers, label: Condensers }
             - { value: chillers, label: Chillers }
-            - { value: heat-exchangers, label: Plate & frame heat exchangers }
+            - { value: heat-exchangers, label: "Plate & frame heat exchangers" }
       - name: status
         label: Status
         type: select
@@ -54,7 +54,7 @@ content:
       - { name: year, label: Year, type: string }
       - { name: location, label: Location, type: string, description: "Region or state only, e.g. Midwest, Texas" }
       - { name: price, label: Price, type: string, description: "Leave empty to show 'Call for price'" }
-      - { name: reference, label: Stock / reference #, type: string }
+      - { name: reference, label: "Stock / reference #", type: string }
       - name: photos
         label: Photos
         type: object
