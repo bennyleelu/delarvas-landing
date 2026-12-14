@@ -36,7 +36,9 @@ npm run build    # outputs dist/
 4. Site settings → Forms → enable form detection. Under Forms → Notifications, add an email notification so each contact request is emailed (e.g. to sales@ or the owner's Gmail).
 5. Domain management → add `usedrefrigeration.com` (and later `delarvas.com` as a redirecting alias).
 
-Every commit, including every save in Pages CMS, rebuilds the site in about a minute.
+Every commit, including every save in Pages CMS, rebuilds the site in about a minute. Netlify skips the build when a commit changes nothing inside `site/`.
+
+**Current setup:** Netlify project `delarvas-landing` (https://delarvas-landing.netlify.app). Its production branch is `astro-site` until that branch is merged into `main`. After the merge, set the production branch back to `main` under Developer settings → Branches and deploy contexts.
 
 **Using Cloudflare Pages instead:** the build is the same (root `site`, `npm run build`, output `dist`), and `_redirects` works as is. Netlify Forms won't, so set `EXTERNAL_FORM_ACTION` in `src/components/ContactSection.astro` to a Formspree or Web3Forms endpoint.
 
