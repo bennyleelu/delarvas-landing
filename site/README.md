@@ -52,7 +52,7 @@ Node 22 comes from `.node-version`. `public/_redirects` (301s from the old site)
 ## Editing with Pages CMS
 
 1. Go to https://app.pagescms.org and sign in with GitHub.
-2. Open this repository. You'll see **Inventory**, **Equipment categories** and **Contact & stats**.
+2. Open this repository on the **main** branch (only `main` goes live). You'll see **Inventory**, **Equipment categories** and **Contact & stats**.
 3. To add a unit: Inventory → Add entry. Fill in the title and photos, then Save. Leave *Draft* on to hide it while you're working on it.
 4. To mark a unit sold, set Status → Sold. It leaves the list but keeps its page, which shows "This unit has sold" and links to the contact form.
 
