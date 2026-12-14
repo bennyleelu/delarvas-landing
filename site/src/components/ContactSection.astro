@@ -1,11 +1,12 @@
 ---
 import { site, telHref } from '../lib/site';
 
-// Netlify Forms handles submissions by default (no extra account; emails go to whoever
-// is set under Site > Forms > Notifications). To use Formspree or Web3Forms instead,
-// put their endpoint URL here and the Netlify attributes are dropped.
-const EXTERNAL_FORM_ACTION = '';
-const useNetlify = EXTERNAL_FORM_ACTION === '';
+// Submissions go to Web3Forms (https://web3forms.com), which emails them to the address
+// the access key was created for. The key is public by design (it only allows sending to
+// that one address). Set it as PUBLIC_WEB3FORMS_KEY in Cloudflare Pages → Settings →
+// Variables, or in site/.env for local testing.
+const accessKey = import.meta.env.PUBLIC_WEB3FORMS_KEY ?? '';
+const thanksUrl = new URL('/thanks/', Astro.site).href;
 ---
 
 <section id="contact" class="contact">
@@ -35,16 +36,17 @@ const useNetlify = EXTERNAL_FORM_ACTION === '';
 
     <form
       class="form"
+      id="contact-form"
       name="contact"
       method="POST"
-      action={useNetlify ? '/thanks/' : EXTERNAL_FORM_ACTION}
-      data-netlify={useNetlify ? 'true' : undefined}
-      netlify-honeypot={useNetlify ? 'bot-field' : undefined}
+      action="https://api.web3forms.com/submit"
+      data-configured={accessKey ? 'true' : 'false'}
     >
-      {useNetlify && <input type="hidden" name="form-name" value="contact" />}
-      <p class="hidden">
-        <label>Leave this empty <input name="bot-field" tabindex="-1" autocomplete="off" /></label>
-      </p>
+      <input type="hidden" name="access_key" value={accessKey} />
+      <input type="hidden" name="subject" value="New equipment request from usedrefrigeration.com" />
+      <input type="hidden" name="from_name" value="Delarvas website" />
+      <input type="hidden" name="redirect" value={thanksUrl} />
+      <input type="checkbox" name="botcheck" class="hidden" tabindex="-1" autocomplete="off" aria-hidden="true" />
       <label>First name<input type="text" name="first_name" autocomplete="given-name" required /></label>
       <label>Last name<input type="text" name="last_name" autocomplete="family-name" /></label>
       <label>Email<input type="email" name="email" autocomplete="email" required /></label>
@@ -58,6 +60,7 @@ const useNetlify = EXTERNAL_FORM_ACTION === '';
           required></textarea>
       </label>
       <button type="submit" class="btn btn-primary">Send request</button>
+      <p class="form-note full" id="form-status" role="status" hidden></p>
     </form>
   </div>
 </section>
@@ -69,4 +72,41 @@ const useNetlify = EXTERNAL_FORM_ACTION === '';
   if (unit && box && !box.value) {
     box.value = `I'm interested in: ${unit.slice(0, 200)}\n\n`;
   }
+
+  // Send in the background so the visitor lands on our own thank-you page.
+  // Without JavaScript the form still posts directly to Web3Forms.
+  const form = document.getElementById('contact-form') as HTMLFormElement | null;
+  const status = document.getElementById('form-status');
+  const button = form?.querySelector('button');
+
+  const show = (msg: string) => {
+    if (status) {
+      status.textContent = msg;
+      status.hidden = false;
+    }
+  };
+
+  form?.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    const fallback = 'Sorry, the form could not be sent. Please call or email us instead.';
+    if (form.dataset.configured !== 'true') return show(fallback);
+
+    if (button) button.disabled = true;
+    try {
+      const res = await fetch(form.action, {
+        method: 'POST',
+        headers: { Accept: 'application/json' },
+        body: new FormData(form),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (res.ok && data.success !== false) {
+        location.href = '/thanks/';
+        return;
+      }
+      show(fallback);
+    } catch {
+      show(fallback);
+    }
+    if (button) button.disabled = false;
+  });
 </script>

@@ -28,19 +28,26 @@ npm run dev      # http://localhost:4321
 npm run build    # outputs dist/
 ```
 
-## Deploy (Netlify, free)
+## Deploy (Cloudflare Pages, free)
 
-1. Push this repo to GitHub.
-2. Netlify → Add new site → Import from GitHub → pick the repo.
-3. **Base directory:** `site`. Build command and publish folder come from `netlify.toml`.
-4. Site settings → Forms → enable form detection. Under Forms → Notifications, add an email notification so each contact request is emailed (e.g. to sales@ or the owner's Gmail).
-5. Domain management → add `usedrefrigeration.com` (and later `delarvas.com` as a redirecting alias).
+Cloudflare dashboard → Workers & Pages → Create → Pages → Connect to Git → pick `bennyleelu/delarvas-landing`:
 
-Every commit, including every save in Pages CMS, rebuilds the site in about a minute. Netlify skips the build when a commit changes nothing inside `site/`.
+| Setting | Value |
+|---|---|
+| Production branch | `main` |
+| Framework preset | Astro |
+| Root directory | `site` |
+| Build command | `npm run build` |
+| Build output directory | `dist` |
+| Environment variable | `PUBLIC_WEB3FORMS_KEY` = the Web3Forms access key |
 
-**Current setup:** Netlify project `delarvas-landing` (https://delarvas-landing.netlify.app). Its production branch is `main`, so Pages CMS must edit the `main` branch for saves to go live. The site is private (Netlify team only) until visitor access is opened. The `contact` form is detected, but email notifications are not set up yet.
+Node 22 comes from `.node-version`. `public/_redirects` (301s from the old site) and `404.html` work as is. Every commit to `main`, including every Pages CMS save, rebuilds the site in about a minute. The free plan allows about 500 builds a month.
 
-**Using Cloudflare Pages instead:** the build is the same (root `site`, `npm run build`, output `dist`), and `_redirects` works as is. Netlify Forms won't, so set `EXTERNAL_FORM_ACTION` in `src/components/ContactSection.astro` to a Formspree or Web3Forms endpoint.
+**Contact form:** posts to [Web3Forms](https://web3forms.com), which emails each request to the address the access key was made for. To change where leads go, create a new key for the new address and update `PUBLIC_WEB3FORMS_KEY`, then redeploy. For local testing, put `PUBLIC_WEB3FORMS_KEY=...` in `site/.env` (git-ignored).
+
+**Custom domain:** Pages project → Custom domains → add `usedrefrigeration.com` once the domain has moved off Bluehost.
+
+**Netlify (old):** the `delarvas-landing` Netlify project has builds stopped and can be deleted.
 
 ## Editing with Pages CMS
 
