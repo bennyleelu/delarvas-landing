@@ -38,7 +38,7 @@ npm run build    # outputs dist/
 
 Every commit, including every save in Pages CMS, rebuilds the site in about a minute. Netlify skips the build when a commit changes nothing inside `site/`.
 
-**Current setup:** Netlify project `delarvas-landing` (https://delarvas-landing.netlify.app). Its production branch is `astro-site` until that branch is merged into `main`. After the merge, set the production branch back to `main` under Developer settings → Branches and deploy contexts.
+**Current setup:** Netlify project `delarvas-landing` (https://delarvas-landing.netlify.app). Its production branch is `main`, so Pages CMS must edit the `main` branch for saves to go live. The site is private (Netlify team only) until visitor access is opened. The `contact` form is detected, but email notifications are not set up yet.
 
 **Using Cloudflare Pages instead:** the build is the same (root `site`, `npm run build`, output `dist`), and `_redirects` works as is. Netlify Forms won't, so set `EXTERNAL_FORM_ACTION` in `src/components/ContactSection.astro` to a Formspree or Web3Forms endpoint.
 
